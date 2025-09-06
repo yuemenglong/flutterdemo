@@ -5,6 +5,7 @@ import '../widgets/error_aware_counter_widget.dart';
 import '../interfaces/counter_controller_interface.dart';
 import '../controllers/error_demo_controller.dart';
 import 'settings_page.dart';
+import 'chat_demo_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -16,6 +17,11 @@ class HomePage extends StatelessWidget {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Flutter GetX Demo'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.chat),
+            onPressed: () => Get.to(() => ChatDemoPage()),
+            tooltip: '聊天异步竞态演示',
+          ),
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () => Get.to(() => const SettingsPage()),
