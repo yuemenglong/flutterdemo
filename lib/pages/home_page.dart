@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../controllers/counter_controller.dart';
+import '../widgets/counter_widget.dart';
+import 'settings_page.dart';
 
-class HomePage extends GetView<CounterController> {
+class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
@@ -11,44 +12,15 @@ class HomePage extends GetView<CounterController> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: const Text('Flutter GetX Demo'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () => Get.to(() => const SettingsPage()),
+          ),
+        ],
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'You have pushed the button this many times:',
-            ),
-            Obx(() => Text(
-                  '${controller.counter}',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                )),
-            const SizedBox(height: 20),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                FloatingActionButton(
-                  heroTag: "decrement",
-                  onPressed: controller.decrement,
-                  tooltip: 'Decrement',
-                  child: const Icon(Icons.remove),
-                ),
-                FloatingActionButton(
-                  heroTag: "reset",
-                  onPressed: controller.reset,
-                  tooltip: 'Reset',
-                  child: const Icon(Icons.refresh),
-                ),
-                FloatingActionButton(
-                  heroTag: "increment",
-                  onPressed: controller.increment,
-                  tooltip: 'Increment',
-                  child: const Icon(Icons.add),
-                ),
-              ],
-            ),
-          ],
-        ),
+      body: const Center(
+        child: CounterWidget(),
       ),
     );
   }
