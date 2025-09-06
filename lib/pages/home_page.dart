@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../widgets/counter_widget.dart';
+import '../widgets/error_aware_counter_widget.dart';
+import '../interfaces/counter_controller_interface.dart';
+import '../controllers/error_demo_controller.dart';
 import 'settings_page.dart';
 
 class HomePage extends StatelessWidget {
@@ -19,9 +22,44 @@ class HomePage extends StatelessWidget {
           ),
         ],
       ),
-      body: const Center(
-        child: CounterWidget(),
+      body: Center(
+        child: _buildCounterWidget(),
       ),
     );
+  }
+
+  Widget _buildCounterWidget() {
+    try {
+      final controller = Get.find<ICounterController>();
+      if (controller is ErrorDemoController) {
+        return const ErrorAwareCounterWidget();
+      }
+      return const CounterWidget();
+    } catch (e) {
+      return Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Icon(Icons.error, color: Colors.red, size: 64),
+            const SizedBox(height: 16),
+            Text(
+              'Controller not found!',
+              style: Theme.of(Get.context!).textTheme.headlineSmall,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              'Error: $e',
+              style: const TextStyle(color: Colors.red),
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton(
+              onPressed: () => Get.to(() => const SettingsPage()),
+              child: const Text('Go to Settings'),
+            ),
+          ],
+        ),
+      );
+    }
   }
 }

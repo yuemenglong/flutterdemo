@@ -4,6 +4,10 @@ import '../bindings/app_bindings.dart';
 import '../bindings/dev_bindings.dart';
 import '../bindings/simple_bindings.dart';
 import '../bindings/cached_bindings.dart';
+import '../bindings/offline_bindings.dart';
+import '../bindings/incomplete_bindings.dart';
+import '../controllers/error_demo_controller.dart';
+import '../interfaces/api_interface.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -52,6 +56,20 @@ class SettingsPage extends StatelessWidget {
               leading: const Icon(Icons.cached),
               onTap: () => _switchToBinding(() => CachedBindings(), 'Cached Counter'),
             ),
+            const Divider(),
+            ListTile(
+              title: const Text('Offline Counter'),
+              subtitle: const Text('Memory storage + offline queue + sync later'),
+              leading: const Icon(Icons.offline_bolt),
+              onTap: () => _switchToBinding(() => OfflineBindings(), 'Offline Counter'),
+            ),
+            const Divider(),
+            ListTile(
+              title: const Text('Error Demo (Incomplete Deps)'),
+              subtitle: const Text('Missing IApiService - shows error handling'),
+              leading: const Icon(Icons.error_outline, color: Colors.orange),
+              onTap: () => _switchToIncompleteBinding(),
+            ),
             const SizedBox(height: 40),
             const Text(
               'This demonstrates GetX dependency injection with Controller interface segregation. The UI remains unchanged while switching between different Controller implementations at runtime.',
@@ -70,6 +88,22 @@ class SettingsPage extends StatelessWidget {
       'Controller Switched',
       'Now using: $name',
       snackPosition: SnackPosition.BOTTOM,
+    );
+  }
+
+  void _switchToIncompleteBinding() {
+    Get.deleteAll();
+    IncompleteBindings().dependencies();
+    
+    // 演示 GetX 依赖检查行为
+    final controller = Get.find<IApiService>();
+    controller.isConnected();
+    
+    Get.snackbar(
+      'Error Demo Active',
+      'Check console for GetX dependency behaviors',
+      snackPosition: SnackPosition.BOTTOM,
+      backgroundColor: Colors.orange,
     );
   }
 }
